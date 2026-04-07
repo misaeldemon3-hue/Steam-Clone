@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Steam Clone</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>🎮 Steam Clone 🔥</h1>
+
+<a href="/logout" class="logout">Cerrar sesión</a>
+
+<!-- 🔍 BUSCADOR -->
+<form method="GET" class="buscador">
+    <input name="buscar" placeholder="Buscar juego...">
+    <button>🔍</button>
+</form>
+
+<!-- 📝 FORMULARIO -->
+<form method="POST" class="formulario">
+    <input name="nombre" placeholder="Nombre del juego" required>
+    <input name="genero" placeholder="Género" required>
+    <input name="calificacion" type="number" min="1" max="5" placeholder="Calificación" required>
+    <input name="imagen" placeholder="URL imagen (opcional)">
+    <input name="link" placeholder="Link del juego (Steam o página oficial)">
+    <button>Agregar juego</button>
+</form>
+
+<!-- 🎮 LISTA DE JUEGOS -->
+<div class="grid">
+{% for j in juegos %}
+    <div class="card">
+
+        <!-- 🖼️ IMAGEN -->
+        <img src="{{ j[4] }}"
+             onerror="this.src='https://via.placeholder.com/300x200?text=No+Image'">
+
+        <!-- 🎮 NOMBRE -->
+        <h2>{{ j[1] }}</h2>
+
+        <!-- 🎭 GENERO -->
+        <p class="genero">{{ j[2] }}</p>
+
+        <!-- ⭐ CALIFICACIÓN -->
+        <div class="stars">
+            {% for i in range(j[3]) %}
+                ⭐
+            {% endfor %}
+        </div>
+
+        <!-- 🎯 BOTÓN -->
+        {% if j[5] %}
+        <a href="{{ j[5] }}" target="_blank" class="play">
+            🎮 Ver / Descargar
+        </a>
+        {% endif %}
+
+        <!-- 🗑️ ELIMINAR -->
+        <a href="/eliminar/{{ j[0] }}" class="delete">🗑️ Eliminar</a>
+
+    </div>
+{% endfor %}
+</div>
+
+</body>
+</html>

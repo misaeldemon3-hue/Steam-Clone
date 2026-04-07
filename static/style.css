@@ -1,0 +1,74 @@
+body {
+    background: #0b141e;
+    color: #c7d5e0;
+    font-family: Arial;
+    text-align: center;
+}
+
+h1 {
+    color: #66c0f4;
+}
+
+input, button {
+    padding: 10px;
+    margin: 5px;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    background: #66c0f4;
+    cursor: pointer;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.card {
+    background: #1b2838;
+    margin: 15px;
+    padding: 10px;
+    border-radius: 10px;
+    width: 220px;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #000;
+}
+
+.card:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #66c0f4;
+}
+
+.card img {
+    width: 100%;
+    border-radius: 5px;
+}
+
+.genero {
+    color: #8f98a0;
+}
+
+.stars {
+    color: gold;
+    font-size: 18px;
+}
+
+.delete {
+    display: block;
+    margin-top: 10px;
+    color: red;
+    text-decoration: none;
+}
+
+.logout {
+    display: block;
+    margin-bottom: 10px;
+    color: #66c0f4;
+}
+
+.buscador input {
+    width: 200px;
+}
